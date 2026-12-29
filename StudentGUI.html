@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #263b5e;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin-top: 6px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 15px 5px 0 0;
+            border: none;
+            border-radius: 6px;
+            background: #315b96;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #203f6c;
+        }
+
+        #displayArea {
+            margin-top: 25px;
+            padding: 15px;
+            background: #f0f4f8;
+            border-radius: 8px;
+        }
+
+        .student {
+            background: white;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Management System</h1>
+
+    <h3>Student Information</h3>
+
+    <label>Student ID</label>
+    <input type="number" id="studentId" placeholder="Enter student ID">
+
+    <label>Name</label>
+    <input type="text" id="studentName" placeholder="Enter student name">
+
+    <label>Email</label>
+    <input type="email" id="studentEmail" placeholder="Enter email">
+
+    <label>Age</label>
+    <input type="number" id="studentAge" placeholder="Enter age">
+
+    <button onclick="addStudent()">Add Student</button>
+    <button onclick="viewStudents()">View Students</button>
+
+    <div id="displayArea">
+        No students added yet.
+    </div>
+
+</div>
+
+<script>
+    let students = [];
+
+    function addStudent() {
+        const id = document.getElementById("studentId").value;
+        const name = document.getElementById("studentName").value.trim();
+        const email = document.getElementById("studentEmail").value.trim();
+        const age = document.getElementById("studentAge").value;
+
+        if (!id || !name || !email || !age) {
+            alert("Please fill in all fields.");
+            return;
+        }
+
+        if (students.some(student => student.studentId === id)) {
+            alert("This student ID already exists.");
+            return;
+        }
+
+        const student = {
+            studentId: id,
+            name: name,
+            email: email,
+            age: age
+        };
+
+        students.push(student);
+
+        alert("Student added successfully!");
+
+        document.getElementById("studentId").value = "";
+        document.getElementById("studentName").value = "";
+        document.getElementById("studentEmail").value = "";
+        document.getElementById("studentAge").value = "";
+
+        viewStudents();
+    }
+
+    function viewStudents() {
+        const displayArea = document.getElementById("displayArea");
+
+        if (students.length === 0) {
+            displayArea.textContent = "No students added yet.";
+            return;
+        }
+
+        displayArea.innerHTML = "<h3>Student List</h3>";
+
+        students.forEach(student => {
+            const card = document.createElement("div");
+            card.className = "student";
+
+            const details = document.createElement("p");
+            details.textContent =
+                "Student ID: " + student.studentId +
+                " | Name: " + student.name +
+                " | Email: " + student.email +
+                " | Age: " + student.age;
+
+            card.appendChild(details);
+            displayArea.appendChild(card);
+        });
+    }
+</script>
+
+</body>
+</html>
